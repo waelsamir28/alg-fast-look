@@ -225,7 +225,7 @@ export function Download() {
           </div>
           <div className="relative mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/8 pt-4 text-[9.5px] text-white/30">
             <span className="flex items-center gap-1.5"><Icon name="window" className="h-3 w-3" /> Windows 10 / 11</span>
-            <span className="flex items-center gap-1.5"><Icon name="cpu" className="h-3 w-3" /> تطبيق العرض الحالي: واجهة ويب ثابتة</span>
+            <span className="flex items-center gap-1.5"><Icon name="cpu" className="h-3 w-3" /> المثبّت يضم معالج معاينة Explorer لـ .NET 8</span>
             <a href={releaseUrl} target="_blank" rel="noreferrer" className="mr-auto text-lime/60 transition hover:text-lime">تفاصيل الإصدار ←</a>
           </div>
         </div>

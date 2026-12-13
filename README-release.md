@@ -2,9 +2,9 @@
 
 ## What this repository can release today
 
-This checkout contains a Vite/React browser-based product demonstration, not a Windows desktop application. There is currently no .NET project, native Explorer preview handler, tray process, or self-updater executable to publish. The workflow therefore packages the built static demo in an NSIS installer named `ALG-FASTLOCK-Setup.exe`; installed shortcuts open its local `index.html` in the user's default browser. It does **not** install native Explorer integration or provide an in-app binary updater. The web page's release panel checks the public GitHub Releases API and links to published assets.
+This checkout contains a Vite/React product demonstration plus a .NET 8 in-process COM preview handler for Windows File Explorer. The NSIS installer packages both: the browser demo and the native preview component. The handler previews common image files and plain-text/source files (including TXT, MD, JSON, CSV, source code, PNG, JPEG, BMP, GIF, TIFF, and ICO) inside Explorer's Preview Pane. The website's release panel checks the public GitHub Releases API and links to published assets. This is not yet a full QuickLook-style resident/tray application; Spacebar quick-preview, PDF/media engines, and a background updater are not part of the native handler.
 
-The installer offers optional desktop and per-user sign-in shortcuts, registers an uninstall entry under the current user's Add/Remove Programs registry key, installs without administrator privileges, and removes its files/shortcuts/startup entry when uninstalled. Windows 11's DWM rounded-corner preference is requested where supported; Windows 10 keeps its normal window frame.
+The installer offers optional desktop and per-user sign-in shortcuts, registers the Explorer handler for the current user under HKCU, and adds an uninstall entry under that user's Apps list. It installs without administrator privileges and removes its COM/extension registration, files, shortcuts, and startup entry when uninstalled. In File Explorer, enable Preview Pane with Alt+P and select a supported file. Windows 11's DWM rounded-corner preference is requested where supported; Windows 10 keeps its normal window frame.
 
 ## Brand assets
 
@@ -33,7 +33,7 @@ Configure repository Actions secrets:
 
 The workflow imports the certificate only into the ephemeral runner's current-user store, requires a private-key code-signing EKU, signs the setup with SHA-256 plus an RFC 3161 timestamp, verifies it, and removes the temporary PFX. Without both secrets the installer is released unsigned and this is stated in the release description. No self-signed certificate is generated: a self-signed publisher is not trusted by Windows and does not improve SmartScreen reputation; it could mislead users into believing the build has a trusted publisher. A real, reputation-bearing certificate is needed for that.
 
-Only the installer is Authenticode-signable in this checkout. The web application is a static HTML/CSS/JavaScript bundle, not a Windows executable. When a native `.exe` or `.msi` project is added, sign that output in the same signing step before producing the installer.
+The workflow Authenticode-signs the installer plus the managed preview-handler DLL and its COM host DLL when a trusted PFX is configured. The browser frontend remains static HTML/CSS/JavaScript; Explorer activates the preview handler in-process through the generated .NET COM host.
 
 ## Verify a download
 
