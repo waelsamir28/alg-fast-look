@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="28" y1="20" x2="228" y2="236" gradientUnits="userSpaceOnUse"><stop stop-color="#10182F"/><stop offset="1" stop-color="#090D19"/></linearGradient>
+    <linearGradient id="stroke" x1="50" y1="61" x2="195" y2="197" gradientUnits="userSpaceOnUse"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#6366F1"/></linearGradient>
+    <linearGradient id="bolt" x1="130" y1="81" x2="167" y2="177" gradientUnits="userSpaceOnUse"><stop stop-color="#7DD3FC"/><stop offset="1" stop-color="#818CF8"/></linearGradient>
+    <filter id="glow" x="37" y="48" width="188" height="167" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="8"/></filter>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="62" fill="url(#bg)"/>
+  <path d="M51 124c15-31 43-51 77-51 33 0 61 20 77 51-16 31-44 51-77 51-34 0-62-20-77-51Z" stroke="url(#stroke)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="124" r="25" stroke="url(#stroke)" stroke-width="13"/>
+  <path d="m139 85-30 47h22l-14 35 38-51h-23l7-31Z" fill="url(#bolt)" stroke="#0B1224" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M51 124c15-31 43-51 77-51 33 0 61 20 77 51-16 31-44 51-77 51-34 0-62-20-77-51Z" stroke="url(#stroke)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity=".28" filter="url(#glow)"/>
+</svg>

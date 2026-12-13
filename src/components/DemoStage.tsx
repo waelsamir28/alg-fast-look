@@ -377,7 +377,7 @@ export function DemoStage() {
                 <div className="mt-auto rounded-lg border border-lime/20 bg-lime/[0.06] p-2">
                   <div className="flex items-center gap-1.5">
                     <BrandMark className="h-5 w-5 rounded-md" />
-                    <span className="text-[9px] font-semibold text-white/80">ALG-FAST LOOK</span>
+                    <span className="text-[9px] font-semibold text-white/80">ALG-FASTLOCK</span>
                   </div>
                   <p className="mt-1 text-[8px] leading-relaxed text-white/40">اضغط مسافة على أي ملف لمعاينته.</p>
                 </div>
@@ -521,7 +521,7 @@ export function DemoStage() {
         {/* taskbar */}
         <div className="absolute inset-x-0 bottom-0 z-40 flex h-[52px] items-center gap-2 border-t border-white/10 bg-[#0a0c0f]/85 px-2 backdrop-blur-2xl sm:px-3">
           <div className="flex items-center gap-1">
-            <button onClick={() => setSettingsOpen((s) => !s)} className={cn("grid h-8 w-8 place-items-center rounded-lg transition", settingsOpen ? "bg-white/15 text-lime" : "text-white/70 hover:bg-white/10")} aria-label="إعدادات ALG-FAST LOOK">
+            <button onClick={() => setSettingsOpen((s) => !s)} className={cn("grid h-8 w-8 place-items-center rounded-lg transition", settingsOpen ? "bg-white/15 text-lime" : "text-white/70 hover:bg-white/10")} aria-label="إعدادات ALG-FASTLOCK">
               <WindowsMark className="h-4 w-4" />
             </button>
             <div className="hidden h-7 w-36 items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.05] px-2 text-[9px] text-white/35 sm:flex">
@@ -549,7 +549,7 @@ export function DemoStage() {
             ))}
             <button
               onClick={() => setSettingsOpen(true)}
-              title="ALG-FAST LOOK"
+              title="ALG-FASTLOCK"
               className="relative grid h-8 w-8 place-items-center rounded-lg border border-lime/30 bg-gradient-to-br from-[#2b3a17] to-[#121a09] transition hover:-translate-y-0.5 sm:h-9 sm:w-9"
             >
               <BrandMark className="h-5 w-5 rounded-[6px]" />
@@ -568,7 +568,7 @@ export function DemoStage() {
             <button
               onClick={() => setSettingsOpen((s) => !s)}
               className={cn("relative flex items-center gap-1.5 rounded-md border px-1.5 py-1 transition", settingsOpen ? "border-lime/40 bg-lime/12" : "border-white/10 bg-white/[0.04] hover:bg-white/10")}
-              title="ALG-FAST LOOK — جاهز"
+              title="ALG-FASTLOCK — جاهز"
             >
               <BrandMark className="h-4 w-4 rounded-[5px]" />
               <span className="hidden text-[8px] font-medium text-white/70 lg:block">FAST LOOK</span>
@@ -586,7 +586,7 @@ export function DemoStage() {
               <div className="flex items-center gap-2 border-b border-white/8 p-3">
                 <BrandMark className="h-8 w-8 rounded-lg" />
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11px] font-bold text-white">ALG-FAST LOOK</p>
+                  <p className="text-[11px] font-bold text-white">ALG-FASTLOCK</p>
                   <p className="text-[8.5px] text-white/35">الإصدار 1.4.2 · جاهز في الخلفية</p>
                 </div>
                 <button onClick={() => setSettingsOpen(false)} className="grid h-6 w-6 place-items-center rounded-md text-white/40 hover:bg-white/10 hover:text-white" aria-label="إغلاق الإعدادات">

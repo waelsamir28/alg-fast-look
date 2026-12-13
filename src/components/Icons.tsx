@@ -158,6 +158,7 @@ const PATHS: Record<string, ReactNode> = {
       <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2" />
     </>
   ),
+  tag: <path d="M20 13 13 20 3 10V3h7l10 10ZM7 7h.01" />,
   gauge: <path d="M12 14 16 8M4.5 19a9.5 9.5 0 1 1 15 0M12 14a2 2 0 1 0 0 4 2 2 0 0 0 0-4" />,
   copy: (
     <>
@@ -210,12 +211,8 @@ export function Icon({
 
 export function BrandMark({ className = "h-9 w-9" }: { className?: string }) {
   return (
-    <span className={cn("relative grid place-items-center rounded-[11px] bg-lime text-ink shadow-[0_6px_20px_-8px_rgba(200,247,109,0.8)]", className)}>
-      <svg viewBox="0 0 32 32" fill="none" className="h-[68%] w-[68%]">
-        <rect x="3" y="3" width="26" height="26" rx="8" stroke="#111608" strokeWidth="2.2" opacity="0.9" />
-        <path d="M16 8.5c-4 0-6.5 2.8-6.5 6.2 0 2.1 1.2 3.7 3.2 3.7 2.5 0 3.7-2.2 5.1-3.6 1-1 2-1.5 3.2-1.1" stroke="#111608" strokeWidth="2.2" strokeLinecap="round" />
-        <path d="m13.4 22.2 5.2-5.2" stroke="#111608" strokeWidth="2.4" strokeLinecap="round" />
-      </svg>
+    <span className={cn("relative block shrink-0 overflow-hidden rounded-[11px] shadow-[0_6px_24px_-8px_rgba(56,189,248,0.65)]", className)}>
+      <img src={`${import.meta.env.BASE_URL}assets/alg-fastlock.svg`} alt="" aria-hidden="true" className="h-full w-full object-cover" />
     </span>
   );
 }

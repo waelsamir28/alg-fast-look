@@ -96,7 +96,7 @@ export function PsdViewer({ file, notify }: { file: DemoFile; notify: (m: string
           {logo && (
             <div className="absolute top-4 right-4 flex items-center gap-2">
               <BrandMark className="h-7 w-7 rounded-lg" />
-              <span className="text-[10px] font-bold tracking-[0.22em] text-white/90">ALG-FAST LOOK</span>
+              <span className="text-[10px] font-bold tracking-[0.22em] text-white/90">ALG-FASTLOCK</span>
             </div>
           )}
           {title && (

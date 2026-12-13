@@ -28,7 +28,7 @@ export function Nav() {
   return (
     <header className={cn("sticky top-0 z-50 border-b transition-colors duration-300", scrolled ? "border-white/10 bg-ink/85 backdrop-blur-xl" : "border-transparent bg-transparent")}>
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
-        <a href="#top" className="flex shrink-0 items-center gap-2.5" aria-label="ALG-FAST LOOK — الرئيسية">
+        <a href="#top" className="flex shrink-0 items-center gap-2.5" aria-label="ALG-FASTLOCK — الرئيسية">
           <BrandMark className="h-9 w-9" />
           <span className="leading-none">
             <span className="block font-display text-[13px] font-bold tracking-tight text-white sm:text-[15px]">
@@ -148,7 +148,7 @@ function HeroPreview() {
           </span>
         </div>
         <div className="relative overflow-hidden rounded-xl border border-white/10">
-          <img src={IMAGES.alps} alt="معاينة صورة جبال الألب داخل ALG-FAST LOOK" className="h-[218px] w-full object-cover sm:h-[240px]" />
+          <img src={IMAGES.alps} alt="معاينة صورة جبال الألب داخل ALG-FASTLOCK" className="h-[218px] w-full object-cover sm:h-[240px]" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10" />
           <span className="absolute top-2.5 right-2.5 rounded-md border border-white/15 bg-black/45 px-1.5 py-0.5 text-[8px] text-white/80 backdrop-blur">تمت المعاينة في 12ms</span>
           <div className="absolute inset-x-2.5 bottom-2.5 flex items-center justify-between">

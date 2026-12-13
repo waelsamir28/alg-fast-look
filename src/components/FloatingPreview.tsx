@@ -218,7 +218,7 @@ export function FloatingPreview({
       ctx.direction = "ltr";
       ctx.fillStyle = settings.accent;
       ctx.font = "700 24px 'Space Grotesk', sans-serif";
-      ctx.fillText("ALG-FAST LOOK", 48, 700);
+      ctx.fillText("ALG-FASTLOCK", 48, 700);
       ctx.fillStyle = "rgba(240,245,236,0.4)";
       ctx.font = "500 18px Cairo, sans-serif";
       ctx.fillText("Instant preview · 12ms · fastlook.app", 48, 730);
@@ -258,7 +258,7 @@ export function FloatingPreview({
         ctx.fillText(activeFile.detail, 1104, 340);
         ctx.font = "400 22px Cairo, sans-serif";
         ctx.fillStyle = "rgba(240,245,236,0.4)";
-        ctx.fillText("معاينة ALG-FAST LOOK · نافذة عائمة خارجية", 1104, 386);
+        ctx.fillText("معاينة ALG-FASTLOCK · نافذة عائمة خارجية", 1104, 386);
       }
 
       const url = canvas.toDataURL("image/png");
@@ -405,7 +405,7 @@ export function FloatingPreview({
         </span>
         <span className={cn("mx-auto flex items-center gap-1.5 truncate text-[8.5px] font-medium", skin.muted)}>
           <BrandMark className="h-3.5 w-3.5 rounded-[3px]" />
-          ALG-FAST LOOK · نافذة معاينة عائمة
+          ALG-FASTLOCK · نافذة معاينة عائمة
         </span>
         <div className="flex items-center gap-0.5">
           <button

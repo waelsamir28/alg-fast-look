@@ -113,7 +113,7 @@ export const DEFAULT_SETTINGS: Settings = {
   telemetry: false,
   history: [
     { id: "alps", name: "alps-at-sunset.jpg", kind: "image", at: "14:32" },
-    { id: "pdf", name: "ALG-FAST LOOK-report.pdf", kind: "pdf", at: "14:28" },
+    { id: "pdf", name: "ALG-FASTLOCK-report.pdf", kind: "pdf", at: "14:28" },
     { id: "sheet", name: "Q3-launch-plan.xlsx", kind: "sheet", at: "13:20" },
     { id: "psd", name: "brand-cover.psd", kind: "psd", at: "12:55" },
     { id: "archive", name: "design-assets.zip", kind: "archive", at: "11:04" },
@@ -259,7 +259,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const exportSettings = useCallback(() => {
-    const payload = JSON.stringify({ app: "ALG-FAST LOOK", version: "1.4.2", exportedAt: new Date().toISOString(), settings }, null, 2);
+    const payload = JSON.stringify({ app: "ALG-FASTLOCK", version: "1.4.2", exportedAt: new Date().toISOString(), settings }, null, 2);
     const blob = new Blob([payload], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");

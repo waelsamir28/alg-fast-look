@@ -72,7 +72,7 @@ export function ControlCenter() {
                   <span className="h-2 w-2 rounded-full bg-[#febc2e]" />
                   <span className="h-2 w-2 rounded-full bg-[#28c840]" />
                 </span>
-                <span className="mx-auto flex items-center gap-1 text-[7.5px] text-white/40"><BrandMark className="h-3 w-3 rounded-[3px]" /> ALG-FAST LOOK · نافذة عائمة</span>
+                <span className="mx-auto flex items-center gap-1 text-[7.5px] text-white/40"><BrandMark className="h-3 w-3 rounded-[3px]" /> ALG-FASTLOCK · نافذة عائمة</span>
                 <span className="rounded border border-white/10 px-1 py-0.5 font-mono text-[6.5px] text-white/40">{settings.floatingOpacity}%</span>
               </div>
               <div className="flex items-center gap-2 border-b border-white/[0.07] px-2 py-1.5">

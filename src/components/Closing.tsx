@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { DemoStage } from "./DemoStage";
 import { useSettings } from "../store/settings";
-import { BrandMark, FileGlyph, Icon, WindowsMark } from "./Icons";
+import { BrandMark, Icon, WindowsMark } from "./Icons";
 import { SectionHeading } from "./Section";
 import { cn } from "../utils/cn";
 
@@ -33,7 +33,7 @@ export function DemoSection() {
         </div>
         <DemoStage />
         <p className="mt-4 text-center text-[9.5px] text-white/25">
-          محاكاة تفاعلية لواجهة ALG-FAST LOOK على Windows 11 — لا يتم تنزيل أو تعديل أي ملف على جهازك.
+          محاكاة تفاعلية لواجهة ALG-FASTLOCK على Windows 11 — لا يتم تنزيل أو تعديل أي ملف على جهازك.
         </p>
       </div>
     </section>
@@ -109,104 +109,37 @@ export function Shortcuts() {
   );
 }
 
-type Arch = "x64" | "arm64";
-
-const CHECKSUM = "A7F2C91B 4D8E03AF 62B7C9D1 E48F0A6C 91B2F7E3 5C8D4A10";
-
-function DownloadModal({ arch, onClose }: { arch: Arch; onClose: () => void }) {
-  const [progress, setProgress] = useState(0);
-  const [copied, setCopied] = useState(false);
-  const done = progress >= 100;
-
-  useEffect(() => {
-    const id = window.setInterval(() => setProgress((p) => Math.min(100, p + 4)), 55);
-    return () => window.clearInterval(id);
-  }, []);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(CHECKSUM.replace(/ /g, ""));
-    } catch {
-      /* noop */
-    }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
-  };
-
-  return (
-    <div className="fixed inset-0 z-[80] flex items-center justify-center p-4">
-      <div className="absolute inset-0 animate-fade bg-black/70 backdrop-blur-md" onClick={onClose} aria-hidden="true" />
-      <div role="dialog" aria-modal="true" aria-label="تنزيل ALG-FAST LOOK" className="relative w-full max-w-md animate-pop overflow-hidden rounded-2xl border border-white/12 bg-[#111418] shadow-[0_50px_120px_-30px_rgba(0,0,0,1)]">
-        <div className="flex items-start gap-3 border-b border-white/8 p-4">
-          <FileGlyph file={{ kind: "folder", badge: "EXE", color: "#c8f76d" }} size="md" />
-          <div className="min-w-0 flex-1">
-            <h3 className="text-[13px] font-bold text-white">ALG-FAST LOOK-Setup-1.4.2-{arch}.exe</h3>
-            <p className="mt-0.5 text-[10px] text-white/40">Windows 10 / 11 · {arch === "x64" ? "x64 (64-bit)" : "ARM64"} · 24.8 MB</p>
-          </div>
-          <button onClick={onClose} className="grid h-7 w-7 place-items-center rounded-lg text-white/40 transition hover:bg-white/10 hover:text-white" aria-label="إغلاق">
-            <Icon name="close" className="h-4 w-4" />
-          </button>
-        </div>
-        <div className="p-4">
-          <div className="mb-1.5 flex items-center justify-between text-[10px]">
-            <span className="text-white/50">{done ? "التحقق من التوقيع الرقمي…" : "جارٍ تجهيز الحزمة…"}</span>
-            <span className="mono text-lime">{progress}%</span>
-          </div>
-          <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
-            <div className="h-full rounded-full bg-gradient-to-l from-lime to-lime-deep transition-all duration-100" style={{ width: `${progress}%` }} />
-          </div>
-          <div className="mt-4 rounded-lg border border-white/8 bg-white/[0.03] p-2.5">
-            <div className="flex items-center justify-between">
-              <span className="text-[9px] text-white/35">SHA-256</span>
-              <button onClick={copy} className="flex items-center gap-1 text-[9px] text-lime/70 transition hover:text-lime">
-                <Icon name={copied ? "check" : "copy"} className="h-3 w-3" /> {copied ? "تم النسخ" : "نسخ"}
-              </button>
-            </div>
-            <p className="mono mt-1 text-[8px] leading-relaxed break-all text-white/45">{CHECKSUM}</p>
-          </div>
-          {done && (
-            <div className="mt-3 flex items-start gap-2 rounded-lg border border-amber-300/20 bg-amber-300/[0.06] p-2.5">
-              <Icon name="sparkles" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-200/80" />
-              <p className="text-[9.5px] leading-relaxed text-amber-100/60">
-                هذه واجهة عرض تفاعلية لمفهوم المنتج — حزمة التثبيت غير مرفقة بهذا الموقع. كل معاينات الملفات في الصفحة أعلاه تعمل فعلياً.
-              </p>
-            </div>
-          )}
-          <div className="mt-4 flex gap-2">
-            <button onClick={onClose} className="flex-1 rounded-lg bg-lime py-2 text-[11px] font-bold text-ink transition hover:bg-lime-deep">
-              {done ? "فهمت، أغلق" : "إلغاء"}
-            </button>
-            <a href="#demo" onClick={onClose} className="flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 text-[10px] text-white/60 transition hover:bg-white/10 hover:text-white">
-              جرّب المعاينة
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
+type ReleaseState = { status: "checking" | "ready" | "error"; release?: import("../utils/releases").GitHubRelease; message?: string };
 
 export function Download() {
-  const [arch, setArch] = useState<Arch | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [releaseState, setReleaseState] = useState<ReleaseState>({ status: "checking" });
+  const [checkedAt, setCheckedAt] = useState<Date | null>(null);
 
-  const copy = async () => {
+  const checkForUpdates = async (signal?: AbortSignal) => {
+    setReleaseState({ status: "checking" });
     try {
-      await navigator.clipboard.writeText(CHECKSUM.replace(/ /g, ""));
-    } catch {
-      /* noop */
+      const { fetchLatestRelease } = await import("../utils/releases");
+      const release = await fetchLatestRelease(signal);
+      setReleaseState({ status: "ready", release });
+      setCheckedAt(new Date());
+    } catch (error) {
+      if (signal?.aborted) return;
+      setReleaseState({ status: "error", message: error instanceof Error ? error.message : "تعذر التحقق من الإصدارات." });
+      setCheckedAt(new Date());
     }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
   };
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void checkForUpdates(controller.signal);
+    return () => controller.abort();
+  }, []);
+
+  const release = releaseState.release;
+  const setup = release?.assets.find((asset) => asset.name.toLowerCase() === "alg-fastlock-setup.exe");
+  const checksums = release?.assets.find((asset) => asset.name.toLowerCase() === "sha256sums.txt");
+  const releaseUrl = release?.html_url ?? "https://github.com/waelsamir28/alg-fast-look/releases";
+  const changelog = release?.body?.split("\n").map((line) => line.trim()).filter(Boolean).slice(0, 3).join(" · ");
 
   return (
     <section id="download" className="relative scroll-mt-20 px-3 py-16 sm:px-6 sm:py-20 lg:px-8">
@@ -215,113 +148,88 @@ export function Download() {
           <div className="pointer-events-none absolute -top-32 right-1/4 h-80 w-80 rounded-full bg-lime/15 blur-[100px]" />
           <div className="pointer-events-none absolute -bottom-32 left-0 h-72 w-72 rounded-full bg-[#6d5ef8]/15 blur-[100px]" />
           <div className="linegrid pointer-events-none absolute inset-0 opacity-30" />
-
           <div className="relative grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
             <div>
               <div className="mb-4 flex flex-wrap items-center gap-2">
                 <span className="flex items-center gap-1.5 rounded-full border border-lime/25 bg-lime/[0.08] px-2.5 py-1 text-[9.5px] font-semibold text-lime">
-                  <span className="h-1 w-1 rounded-full bg-lime" /> الإصدار 1.4.2 مستقر
+                  <span className={cn("h-1 w-1 rounded-full", releaseState.status === "checking" ? "animate-pulse bg-amber-300" : releaseState.status === "ready" ? "bg-lime" : "bg-rose-400")} />
+                  {releaseState.status === "checking" ? "جارٍ التحقق من الإصدارات…" : release ? `أحدث إصدار ${release.tag_name}` : "الإصدار غير متاح حالياً"}
                 </span>
                 <span className="flex items-center gap-1.5 rounded-full border border-white/10 px-2.5 py-1 text-[9.5px] text-white/40">
-                  <WindowsMark className="h-2.5 w-2.5" /> ويندوز 10 · 11
+                  <WindowsMark className="h-2.5 w-2.5" /> Windows 10 · 11
                 </span>
               </div>
               <h2 className="text-2xl leading-[1.35] font-black text-white sm:text-[34px]">
-                جاهز تجرّب أسرع طريقة
-                <br />
-                <span className="text-lime">لمعاينة ملفاتك؟</span>
+                {release ? <>اكتشف الجديد في <span className="text-lime">{release.name || release.tag_name}</span></> : <>جاهز لتجربة <span className="text-lime">ALG-FASTLOCK؟</span></>}
               </h2>
               <p className="mt-3 max-w-md text-[12px] leading-[1.9] text-white/45">
-                تثبيت في ثوانٍ، بدون حساب، ويعمل فوراً من شريط المهام. مجاني للاستخدام الشخصي، مع تحديثات تلقائية ودعم لويندوز 10 و 11.
+                تحقق مباشر من GitHub Releases؛ لن نعرض رقماً أو بصمة تنزيل غير مؤكدة. عند توفر ملف التثبيت الرسمي يمكنك تنزيله من هنا.
               </p>
-
-              <div className="mt-5 flex flex-col gap-2 sm:flex-row">
-                <button
-                  onClick={() => setArch("x64")}
-                  className="group flex items-center justify-center gap-2 rounded-xl bg-lime px-5 py-3 text-[12.5px] font-bold text-ink shadow-[0_18px_50px_-16px_rgba(200,247,109,0.6)] transition hover:-translate-y-0.5 hover:bg-lime-deep"
-                >
-                  <Icon name="download" className="h-4 w-4" strokeWidth={2.2} />
-                  تحميل لويندوز x64
-                  <span dir="ltr" className="rounded-md bg-ink/15 px-1.5 py-0.5 font-mono text-[9px]">24.8 MB</span>
-                </button>
-                <button
-                  onClick={() => setArch("arm64")}
-                  className="flex items-center justify-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3 text-[12px] font-semibold text-white/75 transition hover:border-white/25 hover:bg-white/[0.08]"
-                >
-                  <Icon name="cpu" className="h-4 w-4 text-white/40" /> ARM64
+              {releaseState.status === "error" && <p role="status" className="mt-3 text-[10px] text-amber-200/80">{releaseState.message}</p>}
+              {changelog && <p className="mt-2 line-clamp-2 max-w-xl text-[10px] leading-relaxed text-white/35">{changelog}</p>}
+              <div className="mt-5 flex flex-wrap gap-2">
+                {setup ? (
+                  <a href={setup.browser_download_url} className="group flex items-center justify-center gap-2 rounded-xl bg-lime px-5 py-3 text-[12.5px] font-bold text-ink shadow-[0_18px_50px_-16px_rgba(200,247,109,0.6)] transition hover:-translate-y-0.5 hover:bg-lime-deep" download>
+                    <Icon name="download" className="h-4 w-4" strokeWidth={2.2} /> تنزيل ALG-FASTLOCK-Setup.exe
+                    <span dir="ltr" className="rounded-md bg-ink/15 px-1.5 py-0.5 font-mono text-[9px]">{(setup.size / 1024 / 1024).toFixed(1)} MB</span>
+                  </a>
+                ) : (
+                  <a href={releaseUrl} target="_blank" rel="noreferrer" className="group flex items-center justify-center gap-2 rounded-xl bg-lime px-5 py-3 text-[12.5px] font-bold text-ink transition hover:-translate-y-0.5 hover:bg-lime-deep">
+                    <Icon name="download" className="h-4 w-4" strokeWidth={2.2} /> {release ? "فتح ملفات الإصدار" : "صفحة الإصدارات على GitHub"}
+                  </a>
+                )}
+                <button onClick={() => void checkForUpdates()} disabled={releaseState.status === "checking"} className="flex items-center justify-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3 text-[11px] font-semibold text-white/75 transition hover:border-white/25 hover:bg-white/[0.08] disabled:opacity-50">
+                  <Icon name="refresh" className={cn("h-4 w-4", releaseState.status === "checking" && "animate-spin")} /> تحقق من التحديثات
                 </button>
               </div>
-
+              {release && <p className="mt-3 text-[9px] text-white/30">نُشر {new Intl.DateTimeFormat("ar-EG", { dateStyle: "medium" }).format(new Date(release.published_at))}{checkedAt ? ` · تم الفحص ${checkedAt.toLocaleTimeString("ar-EG")}` : ""}</p>}
               <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[9.5px] text-white/30">
-                {[
-                  ["shield", "موقّع رقمياً"],
-                  ["refresh", "تحديث تلقائي"],
-                  ["lock", "بدون صلاحيات إدارية"],
-                  ["clock", "تثبيت في 10 ثوانٍ"],
-                ].map(([icon, label]) => (
-                  <span key={label} className="flex items-center gap-1.5">
-                    <Icon name={icon} className="h-3 w-3 text-lime/60" /> {label}
-                  </span>
+                {[["shield", release?.assets.some((asset) => asset.digest?.startsWith("sha256:")) ? "بصمة SHA-256 متاحة" : "تحقق من بصمة الملف قبل التثبيت"], ["refresh", "بيانات الإصدار من GitHub"], ["lock", "لا يتطلب تسجيل دخول"]].map(([icon, label]) => (
+                  <span key={label} className="flex items-center gap-1.5"><Icon name={icon} className="h-3 w-3 text-lime/60" /> {label}</span>
                 ))}
               </div>
             </div>
 
-            <div data-keep-dark className="relative rounded-xl border border-white/10 bg-[#111418]/90 p-3 shadow-2xl backdrop-blur">
-              <div className="flex items-center gap-2.5 border-b border-white/8 pb-2.5">
-                <span className="flex gap-1">
-                  <span className="h-2 w-2 rounded-full bg-[#ff5f57]" />
-                  <span className="h-2 w-2 rounded-full bg-[#febc2e]" />
-                  <span className="h-2 w-2 rounded-full bg-[#28c840]" />
-                </span>
-                <span className="mx-auto text-[8.5px] text-white/30">إعداد ALG-FAST LOOK</span>
-              </div>
-              <div className="flex items-center gap-3 px-1 pt-3">
-                <BrandMark className="h-11 w-11 rounded-xl" />
+            <div data-keep-dark className="relative rounded-xl border border-white/10 bg-[#111418]/90 p-4 shadow-2xl backdrop-blur">
+              <div className="flex items-center gap-2.5 border-b border-white/8 pb-3">
+                <BrandMark className="h-10 w-10 rounded-xl" />
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11.5px] font-bold text-white">تثبيت ALG-FAST LOOK</p>
-                  <p className="mt-0.5 text-[9px] text-white/35">سيتم تفعيل المعاينة الفورية تلقائياً</p>
+                  <p className="text-[11.5px] font-bold text-white">ALG-FASTLOCK · مركز الإصدارات</p>
+                  <p className="mt-0.5 text-[9px] text-white/35">المعلومات من واجهة GitHub الرسمية</p>
                 </div>
+                <span className="rounded-full border border-white/10 px-2 py-1 text-[8px] text-white/40">{releaseState.status === "checking" ? "يفحص" : releaseState.status === "ready" ? "متصل" : "غير متاح"}</span>
               </div>
-              <div className="mt-3 space-y-1.5">
-                {[
-                  ["تنزيل حزمة التثبيت", true],
-                  ["التحقق من التوقيع", true],
-                  ["إنشاء اختصار شريط المهام", true],
-                  ["التشغيل مع بدء ويندوز", false],
-                ].map(([step, done], i) => (
-                  <div key={step as string} className="flex items-center gap-2 rounded-lg bg-white/[0.03] px-2 py-1.5">
-                    <span className={cn("grid h-4 w-4 place-items-center rounded-full border", done ? "border-lime/40 bg-lime/15 text-lime" : "border-white/15 text-white/30")}>
-                      {done ? <Icon name="check" className="h-2.5 w-2.5" strokeWidth={3} /> : <span className="mono text-[7px]">{i + 1}</span>}
-                    </span>
-                    <span className={cn("flex-1 text-[9.5px]", done ? "text-white/60" : "text-white/35")}>{step as string}</span>
-                    <span className="mono text-[7.5px] text-white/20">{done ? "تم" : "..."}</span>
-                  </div>
-                ))}
+              <div className="mt-3 space-y-2">
+                <div className="flex items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2">
+                  <Icon name="tag" className="h-3.5 w-3.5 text-lime/70" />
+                  <span className="flex-1 text-[9.5px] text-white/55">أحدث إصدار منشور</span>
+                  <span className="mono text-[9px] text-white/40">{release?.tag_name ?? (releaseState.status === "checking" ? "…" : "—")}</span>
+                </div>
+                <div className="flex items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2">
+                  <Icon name="download" className="h-3.5 w-3.5 text-lime/70" />
+                  <span className="flex-1 text-[9.5px] text-white/55">ملف التثبيت</span>
+                  <span className="text-[9px] text-white/35">{setup ? "متاح" : "غير مرفق"}</span>
+                </div>
+                <div className="flex items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2">
+                  <Icon name="shield" className="h-3.5 w-3.5 text-lime/70" />
+                  <span className="flex-1 text-[9.5px] text-white/55">SHA256SUMS.txt</span>
+                  {checksums ? <a href={checksums.browser_download_url} target="_blank" rel="noreferrer" className="text-[9px] text-lime/70 hover:text-lime">تنزيل</a> : <span className="text-[9px] text-white/35">غير مرفق</span>}
+                </div>
+                {setup?.digest && <p dir="ltr" className="break-all rounded-lg border border-white/8 bg-black/20 p-2 font-mono text-[8px] text-white/40">{setup.digest.replace(/^sha256:/i, "SHA-256 ")}</p>}
               </div>
-              <div className="mt-2.5 flex items-center justify-between rounded-lg border border-lime/20 bg-lime/[0.06] px-2 py-1.5">
-                <span className="flex items-center gap-1.5 text-[9px] text-lime/85"><Icon name="zap" className="h-3 w-3" /> جاهز للعمل في الخلفية</span>
-                <span className="mono text-[8px] text-white/30">12ms</span>
-              </div>
-              <div className="mt-2 flex items-center justify-between border-t border-white/6 pt-2">
-                <span className="text-[8px] text-white/25">ALG Studio · Signed</span>
-                <button onClick={copy} className="flex items-center gap-1 text-[8px] text-white/35 transition hover:text-lime">
-                  <Icon name={copied ? "check" : "copy"} className="h-2.5 w-2.5" /> {copied ? "تم نسخ SHA-256" : "SHA-256"}
-                </button>
+              <div className="mt-3 flex items-center justify-between border-t border-white/6 pt-3 text-[8.5px] text-white/30">
+                <span>{release?.prerelease ? "نسخة تجريبية" : "إصدار مستقر"}</span>
+                {release && <a href={release.html_url} target="_blank" rel="noreferrer" className="text-lime/70 hover:text-lime">ملاحظات الإصدار ↗</a>}
               </div>
             </div>
           </div>
-
           <div className="relative mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/8 pt-4 text-[9.5px] text-white/30">
-            <span className="flex items-center gap-1.5"><Icon name="window" className="h-3 w-3" /> Windows 10 21H2 أو أحدث</span>
-            <span className="flex items-center gap-1.5"><Icon name="monitor" className="h-3 w-3" /> Windows 11 22H2 أو أحدث</span>
-            <span className="flex items-center gap-1.5"><Icon name="cpu" className="h-3 w-3" /> x64 / ARM64</span>
-            <span className="flex items-center gap-1.5"><Icon name="shield" className="h-3 w-3" /> .NET 8 runtime مضمّن</span>
-            <a href="#faq" className="mr-auto text-lime/60 transition hover:text-lime">متطلبات التشغيل ←</a>
+            <span className="flex items-center gap-1.5"><Icon name="window" className="h-3 w-3" /> Windows 10 / 11</span>
+            <span className="flex items-center gap-1.5"><Icon name="cpu" className="h-3 w-3" /> تطبيق العرض الحالي: واجهة ويب ثابتة</span>
+            <a href={releaseUrl} target="_blank" rel="noreferrer" className="mr-auto text-lime/60 transition hover:text-lime">تفاصيل الإصدار ←</a>
           </div>
         </div>
       </div>
-
-      {arch && <DownloadModal arch={arch} onClose={() => setArch(null)} />}
     </section>
   );
 }
@@ -329,7 +237,7 @@ export function Download() {
 const FAQS = [
   {
     q: "هل تعمل الأداة على ويندوز 10؟",
-    a: "نعم. تدعم ALG-FAST LOOK أنظمة Windows 10 (بدءاً من 21H2) و Windows 11 (بدءاً من 22H2). على ويندوز 11 تعمل بتأثير Mica وAcrylic، وعلى ويندوز 10 تستخدم نافذة زجاجية بديلة بنفس السلوك.",
+    a: "نعم. تدعم ALG-FASTLOCK أنظمة Windows 10 (بدءاً من 21H2) و Windows 11 (بدءاً من 22H2). على ويندوز 11 تعمل بتأثير Mica وAcrylic، وعلى ويندوز 10 تستخدم نافذة زجاجية بديلة بنفس السلوك.",
   },
   {
     q: "هل تُرفع ملفاتي إلى السحابة؟",
@@ -455,7 +363,7 @@ export function Footer() {
             </a>
           </div>
         </div>
-        <p className="mt-4 text-center text-[8.5px] text-white/15 sm:text-right">هذا الموقع عرض تفاعلي لمفهوم منتج ALG-FAST LOOK — واجهات ويندوز ومستكشف الملفات محاكاة بصرية تعمل داخل المتصفح.</p>
+        <p className="mt-4 text-center text-[8.5px] text-white/15 sm:text-right">هذا الموقع عرض تفاعلي لمفهوم منتج ALG-FASTLOCK — واجهات ويندوز ومستكشف الملفات محاكاة بصرية تعمل داخل المتصفح.</p>
       </div>
     </footer>
   );

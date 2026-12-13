@@ -128,7 +128,7 @@ export function SettingsApp() {
   const report = useMemo(() => {
     const errors = settings.errors.slice(0, 6).map((e) => `[${e.level.toUpperCase()}] ${e.time} ${e.source}: ${e.message}`).join("\n");
     return [
-      "ALG-FAST LOOK — تقرير المشكلة",
+      "ALG-FASTLOCK — تقرير المشكلة",
       `version: 1.4.2 (build 2026.06.02)`,
       `theme: ${settings.theme} · skin: ${settings.skin} · lang: ${settings.lang}`,
       `shortcut: ${settings.shortcut} · startup: ${settings.startup} · close: ${settings.closeBehavior}`,
@@ -179,7 +179,7 @@ export function SettingsApp() {
           </span>
           <span className="flex items-center gap-1.5 px-1 sm:mx-auto">
             <BrandMark className="h-4 w-4 rounded-[4px]" />
-            <span className="text-[9.5px] font-semibold opacity-70">ALG-FAST LOOK — {t("settings.title")}</span>
+            <span className="text-[9.5px] font-semibold opacity-70">ALG-FASTLOCK — {t("settings.title")}</span>
             <span className="rounded border border-lime/30 bg-lime/10 px-1 py-0.5 font-mono text-[7px] text-lime-deep">v1.4.2</span>
           </span>
           <button onClick={closeSettings} className="mr-auto grid h-6 w-6 place-items-center rounded-md opacity-50 transition hover:bg-black/10 hover:opacity-100 dark:hover:bg-white/10" aria-label="إغلاق الإعدادات">
@@ -193,7 +193,7 @@ export function SettingsApp() {
             <div className="mb-2 hidden items-center gap-2 px-1 py-1.5 sm:flex">
               <BrandMark className="h-8 w-8 rounded-lg" />
               <div className="min-w-0">
-                <p className="truncate text-[10.5px] font-bold">ALG-FAST LOOK</p>
+                <p className="truncate text-[10.5px] font-bold">ALG-FASTLOCK</p>
                 <p className="text-[8px] opacity-40">{L("مركز التحكم الكامل", "Full control center")}</p>
               </div>
             </div>
@@ -272,7 +272,7 @@ export function SettingsApp() {
                     <Row title={L("بدء التشغيل مع ويندوز", "Run at Windows startup")} hint={t("settings.startupHint")} badge="HKCU">
                       <Switch on={settings.startup} onChange={(v) => update({ startup: v })} label={t("settings.startup")} />
                     </Row>
-                    <Row title={L("أيقونة شريط المهام", "System tray icon")} hint={L("إظهار أيقونة ALG-FAST LOOK في الصينية.", "Show the tray icon.")}>
+                    <Row title={L("أيقونة شريط المهام", "System tray icon")} hint={L("إظهار أيقونة ALG-FASTLOCK في الصينية.", "Show the tray icon.")}>
                       <Switch on={settings.trayIcon} onChange={(v) => update({ trayIcon: v })} label="tray" />
                     </Row>
                   </Card>
@@ -490,7 +490,7 @@ export function SettingsApp() {
                     <div className="flex flex-wrap items-center gap-3 p-3">
                       <BrandMark className="h-11 w-11 rounded-xl" />
                       <div className="min-w-0 flex-1">
-                        <p className="text-[12px] font-bold">ALG-FAST LOOK 1.4.2</p>
+                        <p className="text-[12px] font-bold">ALG-FASTLOCK 1.4.2</p>
                         <p className="font-mono text-[8.5px] opacity-45">build 2026.06.02 · {settings.updateChannel === "stable" ? "Stable channel" : "Beta channel"} · .NET 8 / WinUI 3</p>
                         <p className="mt-1 text-[9px] text-lime-deep">{checkResult ?? L("آخر تحقق: اليوم، 09:10 — محدّث", "Last check: today 09:10 — up to date")}</p>
                       </div>
@@ -594,7 +594,7 @@ export function SettingsApp() {
                     <div className="flex flex-wrap items-center gap-3 p-3">
                       <BrandMark className="h-14 w-14 rounded-2xl" />
                       <div className="min-w-0 flex-1">
-                        <h3 className="text-[15px] font-black">ALG-FAST LOOK</h3>
+                        <h3 className="text-[15px] font-black">ALG-FASTLOCK</h3>
                         <p className="text-[9.5px] opacity-50">{L("أداة المعاينة الفورية لملفات ويندوز — نافذة عائمة خارجية تعمل في الخلفية.", "Instant preview for Windows — an external floating window that lives in the tray.")}</p>
                         <div className="mt-1.5 flex flex-wrap gap-1.5 font-mono text-[8px]">
                           {["v1.4.2", "build 2026.06.02", ".NET 8", "WinUI 3 / WPF", "x64 · ARM64"].map((c) => <span key={c} className="rounded border border-black/10 px-1 py-0.5 opacity-55 dark:border-white/10">{c}</span>)}
