@@ -40,11 +40,6 @@ ShowUnInstDetails show
 !define MUI_WELCOMEPAGE_TEXT "This package installs the ALG-FASTLOCK web preview experience for the current Windows user.$\r$\n$\r$\nThis repository currently contains a browser-based demo, not the native Explorer preview handler described on the product concept page."
 !define MUI_FINISHPAGE_TITLE "Setup complete"
 !define MUI_FINISHPAGE_TEXT "ALG-FASTLOCK has been installed. Use the desktop or Start Menu shortcut to open the local demo in your default browser."
-!define MUI_FINISHPAGE_RUN "$SYSDIR\explorer.exe"
-!define MUI_FINISHPAGE_RUN_PARAMETERS '"$INSTDIR\index.html"'
-!define MUI_FINISHPAGE_RUN_TEXT "Launch ALG-FASTLOCK"
-!define MUI_FINISHPAGE_RUN_NOTCHECKED
-
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_COMPONENTS
 !insertmacro MUI_PAGE_DIRECTORY
