@@ -333,7 +333,7 @@ export function TraySection() {
               <div className="flex items-center gap-2.5 border-b border-white/8 px-4 py-3">
                 <BrandMark className="h-8 w-8 rounded-lg" />
                 <div className="min-w-0 flex-1">
-                  <p className="text-[12px] font-bold text-white">ALG-FAST LOOK</p>
+                  <p className="text-[12px] font-bold text-white">ALG-FASTLOCK</p>
                   <p className="text-[9px] text-white/35">الإعدادات السريعة · v1.4.2</p>
                 </div>
                 <span className="flex items-center gap-1 rounded-full border border-lime/25 bg-lime/10 px-1.5 py-0.5 text-[8px] text-lime">
@@ -381,7 +381,7 @@ export function TraySection() {
               </div>
               <div className="mt-2 flex items-center gap-2 rounded-lg border border-lime/20 bg-lime/[0.06] px-2 py-1.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-lime" />
-                <span className="text-[9px] font-medium text-white/70">ALG-FAST LOOK جاهز</span>
+                <span className="text-[9px] font-medium text-white/70">ALG-FASTLOCK جاهز</span>
                 <span className="mr-auto font-mono text-[8px] text-white/30">اضغط Space لمعاينة الملف</span>
               </div>
             </div>

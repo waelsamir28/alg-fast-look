@@ -150,7 +150,7 @@ public partial class PreviewWindow : Window
 }`;
 
 const JSON_CODE = `{
-  "app": "ALG-FAST LOOK",
+  "app": "ALG-FASTLOCK",
   "version": "1.4.2",
   "runtime": "net8.0-windows",
   "engine": {
@@ -386,10 +386,10 @@ export const DEMO_FILES: DemoFile[] = [
     detail: "PDF 1.7 · محمي بكلمة مرور؟ لا",
     pages: [
       {
-        kicker: "ALG-FAST LOOK · تقرير المنتج",
+        kicker: "ALG-FASTLOCK · تقرير المنتج",
         title: "معاينة فورية لكل ملف",
         paragraphs: [
-          "تحوّل ALG-FAST LOOK طريقة تعاملك مع الملفات على ويندوز. بدلاً من انتظار فتح البرنامج الأصلي، اضغط مسافة على أي ملف وشاهده خلال أجزاء من الثانية في نافذة زجاجية أنيقة.",
+          "تحوّل ALG-FASTLOCK طريقة تعاملك مع الملفات على ويندوز. بدلاً من انتظار فتح البرنامج الأصلي، اضغط مسافة على أي ملف وشاهده خلال أجزاء من الثانية في نافذة زجاجية أنيقة.",
           "تم بناء المحرّك على .NET 8 مع طبقة معاينة أصلية لكل صيغة، ما يعني وقت استجابة ثابت مهما كان حجم مكتبة ملفاتك.",
         ],
         bullets: ["12 مللي ثانية متوسط زمن الاستجابة", "دعم أكثر من 34 صيغة ملف", "لا يتم إنشاء أي ملفات مؤقتة"],
@@ -526,7 +526,7 @@ export const DEMO_FILES: DemoFile[] = [
     detail: "PowerPoint · سمة داكنة",
     slides: [
       {
-        kicker: "ALG-FAST LOOK · 2026",
+        kicker: "ALG-FASTLOCK · 2026",
         title: "المعاينة التي تسبق الفتح",
         body: "أداة صغيرة في شريط المهام تغيّر طريقة تعاملك مع كل ملف على ويندوز.",
         accent: "#c8f76d",

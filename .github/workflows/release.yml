@@ -1,0 +1,178 @@
+name: Windows installer release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "Release tag (vMAJOR.MINOR.PATCH). Leave blank to use the generated run tag."
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: windows-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-release:
+    name: Build and publish Windows setup
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Select release version
+        id: version
+        shell: pwsh
+        env:
+          INPUT_TAG: ${{ inputs.tag_name }}
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          if ($env:EVENT_NAME -eq 'workflow_dispatch') {
+            $tag = $env:INPUT_TAG.Trim()
+            if ([string]::IsNullOrWhiteSpace($tag)) { $tag = "v0.0.$($env:RUN_NUMBER)" }
+          } else {
+            $tag = $env:REF_NAME
+          }
+          if ($tag -notmatch '^v(?<version>\d+\.\d+\.\d+)$') {
+            throw "Release tag must be vMAJOR.MINOR.PATCH (for example v1.2.3); got '$tag'."
+          }
+          "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "version=$($Matches.version)" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "Release version: $($Matches.version) ($tag)"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install NSIS and ImageMagick
+        shell: pwsh
+        run: |
+          choco install nsis imagemagick.app --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { throw 'NSIS / ImageMagick installation failed.' }
+          $nsis = Get-ChildItem "$env:ProgramFiles(x86)\NSIS\makensis.exe", "$env:ProgramFiles\NSIS\makensis.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $nsis) { throw 'makensis.exe was not found after installing NSIS.' }
+          "NSIS_HOME=$($nsis.DirectoryName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          $magick = Get-Command magick.exe -ErrorAction SilentlyContinue
+          if (-not $magick) { throw 'ImageMagick magick.exe was not found.' }
+          magick public/assets/alg-fastlock.png -background '#111827' -alpha remove -resize 150x57^ -gravity center -extent 150x57 BMP3:installer/assets/header.bmp
+          magick -size 164x314 xc:'#0b1020' '(' public/assets/alg-fastlock.png -resize 126x126 ')' -gravity North -geometry +0+24 -composite BMP3:installer/assets/welcome.bmp
+          if ($LASTEXITCODE -ne 0) { throw 'Installer bitmap generation failed.' }
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Type-check application
+        run: npm run typecheck
+
+      - name: Build static preview bundle
+        run: npm run build -- --base=./
+
+      - name: Create NSIS installer
+        shell: pwsh
+        working-directory: installer
+        env:
+          APP_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          & "$env:NSIS_HOME\makensis.exe" "/DAPP_VERSION=$env:APP_VERSION" ALG-FASTLOCK.nsi
+          if ($LASTEXITCODE -ne 0) { throw 'NSIS installer build failed.' }
+          if (-not (Test-Path '..\dist\ALG-FASTLOCK-Setup.exe')) { throw 'Installer output was not created.' }
+
+      - name: Sign installer when a trusted PFX is configured
+        id: signing
+        shell: pwsh
+        env:
+          WINDOWS_PFX_BASE64: ${{ secrets.WINDOWS_PFX_BASE64 }}
+          WINDOWS_PFX_PASSWORD: ${{ secrets.WINDOWS_PFX_PASSWORD }}
+        run: |
+          $setup = Join-Path $PWD 'dist/ALG-FASTLOCK-Setup.exe'
+          if ([string]::IsNullOrWhiteSpace($env:WINDOWS_PFX_BASE64)) {
+            Write-Host 'No signing PFX configured; publishing an unsigned installer.'
+            "signed=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+            exit 0
+          }
+          if ([string]::IsNullOrWhiteSpace($env:WINDOWS_PFX_PASSWORD)) { throw 'WINDOWS_PFX_PASSWORD is required when WINDOWS_PFX_BASE64 is set.' }
+          $pfxPath = Join-Path $env:RUNNER_TEMP 'alg-fastlock-signing.pfx'
+          [IO.File]::WriteAllBytes($pfxPath, [Convert]::FromBase64String($env:WINDOWS_PFX_BASE64))
+          try {
+            $password = ConvertTo-SecureString $env:WINDOWS_PFX_PASSWORD -AsPlainText -Force
+            $certs = Import-PfxCertificate -FilePath $pfxPath -CertStoreLocation Cert:\CurrentUser\My -Password $password
+            $cert = $certs | Where-Object { $_.HasPrivateKey -and $_.EnhancedKeyUsageList.ObjectId.Value -contains '1.3.6.1.5.5.7.3.3' } | Select-Object -First 1
+            if (-not $cert) { throw 'The PFX contains no private-key code-signing certificate.' }
+            $signtool = Get-ChildItem "$env:ProgramFiles(x86)\Windows Kits\10\bin\*\x64\signtool.exe" | Sort-Object FullName -Descending | Select-Object -First 1
+            if (-not $signtool) { throw 'signtool.exe was not found in the Windows SDK.' }
+            & $signtool.FullName sign /sha1 $cert.Thumbprint /s My /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /d 'ALG-FASTLOCK Setup' $setup
+            if ($LASTEXITCODE -ne 0) { throw 'signtool failed to sign the installer.' }
+            & $signtool.FullName verify /pa /v $setup
+            if ($LASTEXITCODE -ne 0) { throw 'Authenticode signature verification failed.' }
+            "signed=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          } finally {
+            Remove-Item $pfxPath -Force -ErrorAction SilentlyContinue
+          }
+
+      - name: Create SHA-256 checksum and release notes
+        id: metadata
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+          SIGNED: ${{ steps.signing.outputs.signed }}
+        run: |
+          $setup = Join-Path $PWD 'dist/ALG-FASTLOCK-Setup.exe'
+          $hash = (Get-FileHash -Algorithm SHA256 $setup).Hash.ToLowerInvariant()
+          "$hash  ALG-FASTLOCK-Setup.exe" | Set-Content -Path 'dist/SHA256SUMS.txt' -Encoding ascii
+          $date = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd HH:mm:ss UTC')
+          $signature = if ($env:SIGNED -eq 'true') { 'Authenticode signed and timestamped.' } else { 'Unsigned build: no trusted Windows code-signing PFX was configured.' }
+          @"
+          # ALG-FASTLOCK $env:RELEASE_TAG
+
+          - **Version:** $env:RELEASE_VERSION
+          - **Build date:** $date
+          - **Windows target:** Windows 10 / 11, current user, x64 (static browser-based demo bundle)
+          - **Signature:** $signature
+
+          ## What's new
+          The GitHub-generated commit/tag changelog is included below. This repository currently packages the web preview demonstration; it does not yet contain a native Windows Explorer preview handler or a .NET application executable.
+
+          ## Install
+          Download `ALG-FASTLOCK-Setup.exe`, run it, choose optional desktop / sign-in shortcuts, and open the local demo in your default browser. Uninstall from Windows Settings → Apps → Installed apps.
+
+          ## SHA-256
+          | File | SHA-256 |
+          | --- | --- |
+          | `ALG-FASTLOCK-Setup.exe` | `$hash` |
+
+          Verify with PowerShell:
+          ```powershell
+          Get-FileHash .\ALG-FASTLOCK-Setup.exe -Algorithm SHA256
+          ```
+          "@ | Set-Content -Path 'dist/release-notes.md' -Encoding utf8
+          "sha256=$hash" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          Write-Host "SHA-256: $hash"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: ALG-FASTLOCK ${{ steps.version.outputs.tag }}
+          body_path: dist/release-notes.md
+          generate_release_notes: true
+          append_body: true
+          files: |
+            dist/ALG-FASTLOCK-Setup.exe
+            dist/SHA256SUMS.txt
+          fail_on_unmatched_files: true
+          make_latest: true

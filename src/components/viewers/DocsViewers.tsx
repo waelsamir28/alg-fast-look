@@ -43,7 +43,7 @@ export function PdfViewer({ file }: { file: DemoFile }) {
             <header className="mb-5 flex items-center justify-between border-b border-[#e5e2d8] pb-3">
               <div className="flex items-center gap-2">
                 <BrandMark className="h-5 w-5 rounded-[5px]" />
-                <span className="text-[8px] font-bold tracking-[0.18em] text-[#3c423a]">ALG-FAST LOOK</span>
+                <span className="text-[8px] font-bold tracking-[0.18em] text-[#3c423a]">ALG-FASTLOCK</span>
               </div>
               <span className="mono text-[8px] text-[#8d9188]">v1.4.2 · 2026</span>
             </header>
@@ -69,7 +69,7 @@ export function PdfViewer({ file }: { file: DemoFile }) {
               </ul>
             )}
             <div className="mt-auto flex items-center justify-between gap-2 border-t border-[#e5e2d8] pt-3 text-[8px] text-[#969a90]">
-              <span>ALG-FAST LOOK · تقرير المنتج</span>
+              <span>ALG-FASTLOCK · تقرير المنتج</span>
               <span dir="ltr" className="mono shrink-0">
                 {page + 1} / {pages.length}
               </span>
@@ -116,7 +116,7 @@ const WORD_PAGES = [
   {
     title: "ملخص المنتج",
     section: "01 · نظرة عامة",
-    body: "ALG-FAST LOOK أداة معاينة فورية تعمل في شريط مهام ويندوز. تتيح للمستخدم رؤية محتوى أي ملف دون فتحه في البرنامج الأصلي، عبر ضغطة واحدة على زر المسافة.",
+    body: "ALG-FASTLOCK أداة معاينة فورية تعمل في شريط مهام ويندوز. تتيح للمستخدم رؤية محتوى أي ملف دون فتحه في البرنامج الأصلي، عبر ضغطة واحدة على زر المسافة.",
     points: ["زمن استجابة 12 مللي ثانية", "أكثر من 34 صيغة مدعومة", "يعمل على ويندوز 10 و 11"],
   },
   {
@@ -162,7 +162,7 @@ export function WordViewer({ file }: { file: DemoFile }) {
         <article className="mx-auto max-w-[600px] rounded-[3px] bg-[#fdfdfb] px-6 py-6 text-[#23262b] shadow-2xl sm:px-9 sm:py-8">
           <div className="mb-5 flex items-start justify-between border-b border-[#e7e5dd] pb-4">
             <div>
-              <p className="text-[8px] font-semibold tracking-[0.18em] text-[#2f6fd0]">ALG-FAST LOOK · مستند داخلي</p>
+              <p className="text-[8px] font-semibold tracking-[0.18em] text-[#2f6fd0]">ALG-FASTLOCK · مستند داخلي</p>
               <h3 className="mt-1 text-[9px] font-bold text-[#7c8177]">ملف المنتج · الإصدار 1.4.2</h3>
             </div>
             <span className="rounded border border-[#d9e4f5] bg-[#eff5fe] px-2 py-1 text-[8px] font-semibold text-[#2f6fd0]">DOCX</span>
@@ -366,7 +366,7 @@ export function SlidesViewer({ file }: { file: DemoFile }) {
           <div className="relative flex items-center justify-between">
             <div className="flex items-center gap-2">
               <BrandMark className="h-6 w-6 rounded-md" />
-              <span className="text-[9px] font-bold tracking-[0.2em] text-white/80">ALG-FAST LOOK</span>
+              <span className="text-[9px] font-bold tracking-[0.2em] text-white/80">ALG-FASTLOCK</span>
             </div>
             <span className="mono rounded border border-white/15 px-1.5 py-0.5 text-[8px] text-white/50">{String(index + 1).padStart(2, "0")} / 12</span>
           </div>
