@@ -66,16 +66,30 @@ jobs:
       - name: Install NSIS and ImageMagick
         shell: pwsh
         run: |
-          choco install nsis imagemagick.app --yes --no-progress
-          if ($LASTEXITCODE -ne 0) { throw 'NSIS / ImageMagick installation failed.' }
-          $nsis = Get-ChildItem "$env:ProgramFiles(x86)\NSIS\makensis.exe", "$env:ProgramFiles\NSIS\makensis.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
-          if (-not $nsis) { throw 'makensis.exe was not found after installing NSIS.' }
-          "NSIS_HOME=$($nsis.DirectoryName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
-          $magick = Get-Command magick.exe -ErrorAction SilentlyContinue
-          if (-not $magick) { throw 'ImageMagick magick.exe was not found.' }
-          magick public/assets/alg-fastlock.png -background '#111827' -alpha remove -resize 150x57^ -gravity center -extent 150x57 BMP3:installer/assets/header.bmp
-          magick -size 164x314 xc:'#0b1020' '(' public/assets/alg-fastlock.png -resize 126x126 ')' -gravity North -geometry +0+24 -composite BMP3:installer/assets/welcome.bmp
-          if ($LASTEXITCODE -ne 0) { throw 'Installer bitmap generation failed.' }
+          choco install nsis --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { throw 'NSIS installation failed.' }
+          choco install imagemagick.app --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { throw 'ImageMagick installation failed.' }
+          $nsisCandidates = @(
+            (Join-Path ([Environment]::GetEnvironmentVariable('ProgramFiles(x86)')) 'NSIS/makensis.exe'),
+            (Join-Path $env:ProgramFiles 'NSIS/makensis.exe'),
+            (Join-Path $env:ChocolateyInstall 'lib/nsis/tools/makensis.exe')
+          )
+          $nsis = $nsisCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $nsis) { throw "makensis.exe was not found. Checked: $($nsisCandidates -join ', ')" }
+          $nsisHome = Split-Path $nsis -Parent
+          "NSIS_HOME=$nsisHome" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          $magickCandidates = @(
+            (Join-Path $env:ProgramFiles 'ImageMagick*/magick.exe'),
+            (Join-Path ([Environment]::GetEnvironmentVariable('ProgramFiles(x86)')) 'ImageMagick*/magick.exe'),
+            (Join-Path $env:ChocolateyInstall 'bin/magick.exe')
+          )
+          $magick = $magickCandidates | ForEach-Object { Get-ChildItem $_ -ErrorAction SilentlyContinue } | Select-Object -First 1
+          if (-not $magick) { throw "ImageMagick magick.exe was not found. Checked: $($magickCandidates -join ', ')" }
+          & $magick.FullName public/assets/alg-fastlock.png -background '#111827' -alpha remove -resize '150x57^' -gravity center -extent 150x57 BMP3:installer/assets/header.bmp
+          if ($LASTEXITCODE -ne 0) { throw 'Header bitmap generation failed.' }
+          & $magick.FullName -size 164x314 xc:'#0b1020' '(' public/assets/alg-fastlock.png -resize 126x126 ')' -gravity North -geometry +0+24 -composite BMP3:installer/assets/welcome.bmp
+          if ($LASTEXITCODE -ne 0) { throw 'Welcome bitmap generation failed.' }
 
       - name: Install npm dependencies
         run: npm ci
