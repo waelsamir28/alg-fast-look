@@ -180,17 +180,14 @@ jobs:
           The GitHub-generated commit/tag changelog is included below. This repository currently packages the web preview demonstration; it does not yet contain a native Windows Explorer preview handler or a .NET application executable.
 
           ## Install
-          Download `ALG-FASTLOCK-Setup.exe`, run it, choose optional desktop / sign-in shortcuts, and open the local demo in your default browser. Uninstall from Windows Settings → Apps → Installed apps.
+          Download ALG-FASTLOCK-Setup.exe, run it, choose optional desktop / sign-in shortcuts, and open the local demo in your default browser. Uninstall from Windows Settings → Apps → Installed apps.
 
           ## SHA-256
           | File | SHA-256 |
           | --- | --- |
-          | `ALG-FASTLOCK-Setup.exe` | `$hash` |
+          | ALG-FASTLOCK-Setup.exe | $hash |
 
-          Verify with PowerShell:
-          ```powershell
-          Get-FileHash .\ALG-FASTLOCK-Setup.exe -Algorithm SHA256
-          ```
+          Verify with PowerShell: <pre><code>Get-FileHash .\ALG-FASTLOCK-Setup.exe -Algorithm SHA256</code></pre>
           "@ | Set-Content -Path 'dist/release-notes.md' -Encoding utf8
           "sha256=$hash" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
           Write-Host "SHA-256: $hash"
