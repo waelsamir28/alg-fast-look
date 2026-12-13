@@ -106,8 +106,15 @@ jobs:
         env:
           APP_VERSION: ${{ steps.version.outputs.version }}
         run: |
-          & "$env:NSIS_HOME\makensis.exe" "/DAPP_VERSION=$env:APP_VERSION" ALG-FASTLOCK.nsi
-          if ($LASTEXITCODE -ne 0) { throw 'NSIS installer build failed.' }
+          $makensis = Join-Path $env:NSIS_HOME 'makensis.exe'
+          Write-Host "makensis: $makensis"
+          Write-Host "Working directory: $PWD"
+          Get-ChildItem ..\dist, assets, ..\public\assets | Select-Object FullName
+          $buildOutput = & $makensis /V4 "/DAPP_VERSION=$env:APP_VERSION" ALG-FASTLOCK.nsi 2>&1
+          $buildExitCode = $LASTEXITCODE
+          $buildOutput | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+          $buildOutput | ForEach-Object { Write-Host $_ }
+          if ($buildExitCode -ne 0) { throw "NSIS installer build failed with exit code $buildExitCode." }
           if (-not (Test-Path '..\dist\ALG-FASTLOCK-Setup.exe')) { throw 'Installer output was not created.' }
 
       - name: Sign installer when a trusted PFX is configured
