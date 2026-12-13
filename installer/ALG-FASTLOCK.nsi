@@ -36,6 +36,7 @@ ShowUnInstDetails show
 !define MUI_WELCOMEFINISHPAGE_BITMAP "assets\welcome.bmp"
 !define MUI_UNICON "..\public\assets\app.ico"
 !define MUI_ABORTWARNING
+!define MUI_CUSTOMFUNCTION_GUIINIT "ApplyRoundedCorners"
 !define MUI_WELCOMEPAGE_TITLE "Welcome to ALG-FASTLOCK Setup"
 !define MUI_WELCOMEPAGE_TEXT "This package installs the ALG-FASTLOCK web preview experience for the current Windows user.$\r$\n$\r$\nThis repository currently contains a browser-based demo, not the native Explorer preview handler described on the product concept page."
 !define MUI_FINISHPAGE_TITLE "Setup complete"
@@ -107,11 +108,7 @@ Section "Uninstall"
   RMDir /r "$INSTDIR"
 SectionEnd
 
-Function .onGUIInit
+Function ApplyRoundedCorners
   ; DWM attribute 33 is DWMWA_WINDOW_CORNER_PREFERENCE; value 2 requests DWMWCP_ROUND.
-  System::Call 'dwmapi::DwmSetWindowAttribute(p $HWNDPARENT, i 33, *i 2, i 4) i.r0'
-FunctionEnd
-
-Function un.onGUIInit
   System::Call 'dwmapi::DwmSetWindowAttribute(p $HWNDPARENT, i 33, *i 2, i 4) i.r0'
 FunctionEnd
