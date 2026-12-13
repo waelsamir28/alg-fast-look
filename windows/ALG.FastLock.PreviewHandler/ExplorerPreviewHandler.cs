@@ -4,7 +4,7 @@ using System.Windows.Forms;
 namespace ALG.FastLock.PreviewHandler;
 
 [ComVisible(true)]
-[Guid(ClassId)]
+[Guid("4D38E3E1-7B36-4A95-8C58-E3216DCE4B10")]
 [ProgId("ALG.FastLock.PreviewHandler")]
 [ClassInterface(ClassInterfaceType.None)]
 [ComDefaultInterface(typeof(IPreviewHandler))]

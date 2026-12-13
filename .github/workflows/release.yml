@@ -100,15 +100,15 @@ jobs:
       - name: Build static preview bundle
         run: npm run build -- --base=./
 
-      - name: Set up .NET 8 SDK
+      - name: Set up .NET 10 SDK
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 8.0.x
+          dotnet-version: 10.0.x
 
-      - name: Publish self-contained Explorer preview handler
+      - name: Publish framework-dependent Explorer preview handler
         shell: pwsh
         run: |
-          dotnet publish windows/ALG.FastLock.PreviewHandler/ALG.FastLock.PreviewHandler.csproj -c Release -r win-x64 --self-contained true -p:EnableComHosting=true -o dist/preview-handler
+          dotnet publish windows/ALG.FastLock.PreviewHandler/ALG.FastLock.PreviewHandler.csproj -c Release -r win-x64 --self-contained false -p:EnableComHosting=true -o dist/preview-handler
           if ($LASTEXITCODE -ne 0) { throw 'The .NET Explorer preview handler failed to publish.' }
           if (-not (Test-Path 'dist/preview-handler/ALG.FastLock.PreviewHandler.comhost.dll')) { throw 'The .NET COM host DLL was not generated.' }
 
@@ -192,11 +192,11 @@ jobs:
 
           - **Version:** $env:RELEASE_VERSION
           - **Build date:** $date
-          - **Windows target:** Windows 10 / 11, current user, x64, self-contained .NET 8 Explorer preview handler
+          - **Windows target:** Windows 10 / 11, current user, x64, requires .NET 10 Windows Desktop Runtime
           - **Signature:** $signature
 
           ## What's new
-          Adds a .NET 8 in-process COM Preview Pane handler for supported image and plain-text/source files, along with the branded web demonstration and per-user NSIS installer. The handler is not a full resident/tray quick-preview application.
+          Adds a .NET 10 in-process COM Preview Pane handler for supported image and plain-text/source files, along with the branded web demonstration and per-user NSIS installer. The handler is not a full resident/tray quick-preview application.
 
           ## Install
           Download ALG-FASTLOCK-Setup.exe and run it. Leave Explorer Preview Pane handler selected on the components page, finish setup, open File Explorer, press Alt+P, and select a supported image or text file. The Start Menu shortcut opens the local demo. Uninstall from Windows Settings → Apps → Installed apps.

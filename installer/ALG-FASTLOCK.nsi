@@ -2,6 +2,8 @@ Unicode true
 !include "MUI2.nsh"
 !include "FileFunc.nsh"
 !include "LogicLib.nsh"
+!include "StrFunc.nsh"
+${StrStr}
 
 !ifndef APP_VERSION
   !define APP_VERSION "0.0.0"
@@ -40,7 +42,7 @@ ShowUnInstDetails show
 !define MUI_ABORTWARNING
 !define MUI_CUSTOMFUNCTION_GUIINIT "ApplyRoundedCorners"
 !define MUI_WELCOMEPAGE_TITLE "Welcome to ALG-FASTLOCK Setup"
-!define MUI_WELCOMEPAGE_TEXT "This package installs ALG-FASTLOCK and a .NET 8 Windows Explorer Preview Pane handler for supported image and plain-text files.$\r$\n$\r$\nThe handler is registered for this Windows user. Select Explorer Preview integration on the Components page; then use Alt+P in File Explorer to show the Preview Pane."
+!define MUI_WELCOMEPAGE_TEXT "This package installs ALG-FASTLOCK and a .NET 10 Windows Explorer Preview Pane handler for supported image and plain-text files. The Explorer handler requires the x64 .NET 10 Windows Desktop Runtime.$\r$\n$\r$\nThe handler is registered for this Windows user. Select Explorer Preview integration on the Components page; then use Alt+P in File Explorer to show the Preview Pane."
 !define MUI_FINISHPAGE_TITLE "Setup complete"
 !define MUI_FINISHPAGE_TEXT "ALG-FASTLOCK has been installed. Use the desktop or Start Menu shortcut for the demo, or use Alt+P in File Explorer to preview supported files."
 !insertmacro MUI_PAGE_WELCOME
@@ -147,6 +149,18 @@ SectionEnd
 
 Function .onInit
   SetRegView 64
+  nsExec::ExecToStack 'dotnet --list-runtimes'
+  Pop $0
+  Pop $1
+  ${StrStr} $2 $1 "Microsoft.WindowsDesktop.App 10."
+  StrLen $3 $2
+  ${If} $3 == 0
+    MessageBox MB_ICONEXCLAMATION|MB_YESNO "Explorer Preview integration needs the x64 .NET 10 Windows Desktop Runtime. Open the official download page now?" IDYES launch_dotnet_runtime
+    Goto dotnet_runtime_prompt_done
+    launch_dotnet_runtime:
+      ExecShell "open" "https://dotnet.microsoft.com/en-us/download/dotnet/10.0"
+    dotnet_runtime_prompt_done:
+  ${EndIf}
   SectionSetFlags ${SEC_DESKTOP} 1
   SectionSetFlags ${SEC_PREVIEW} 1
 FunctionEnd

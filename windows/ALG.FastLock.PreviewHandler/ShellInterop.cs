@@ -29,7 +29,7 @@ public struct NativeMessage
     public NativePoint Point;
 }
 
-[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+[StructLayout(LayoutKind.Sequential, CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
 public struct NativeLogFont
 {
     public int Height;

@@ -2,7 +2,7 @@
 
 ## What this repository can release today
 
-This checkout contains a Vite/React product demonstration plus a .NET 8 in-process COM preview handler for Windows File Explorer. The NSIS installer packages both: the browser demo and the native preview component. The handler previews common image files and plain-text/source files (including TXT, MD, JSON, CSV, source code, PNG, JPEG, BMP, GIF, TIFF, and ICO) inside Explorer's Preview Pane. The website's release panel checks the public GitHub Releases API and links to published assets. This is not yet a full QuickLook-style resident/tray application; Spacebar quick-preview, PDF/media engines, and a background updater are not part of the native handler.
+This checkout contains a Vite/React product demonstration plus a .NET 10 in-process COM preview handler for Windows File Explorer. The NSIS installer packages both: the browser demo and the native preview component. The handler previews common image files and plain-text/source files (including TXT, MD, JSON, CSV, source code, PNG, JPEG, BMP, GIF, TIFF, and ICO) inside Explorer's Preview Pane. The website's release panel checks the public GitHub Releases API and links to published assets. The COM host is framework-dependent because .NET COM hosting does not support self-contained publishing; install the x64 .NET 10 Windows Desktop Runtime before using Explorer integration. The installer prompts with the official runtime download page if it is missing. This is not yet a full QuickLook-style resident/tray application; Spacebar quick-preview, PDF/media engines, and a background updater are not part of the native handler.
 
 The installer offers optional desktop and per-user sign-in shortcuts, registers the Explorer handler for the current user under HKCU, and adds an uninstall entry under that user's Apps list. It installs without administrator privileges and removes its COM/extension registration, files, shortcuts, and startup entry when uninstalled. In File Explorer, enable Preview Pane with Alt+P and select a supported file. Windows 11's DWM rounded-corner preference is requested where supported; Windows 10 keeps its normal window frame.
 
@@ -20,7 +20,7 @@ Regenerate PNG/ICO with Python 3 and Pillow installed: `python scripts/render-br
 - Pushes to the Arena working branch also run the Windows build and upload `ALG-FASTLOCK-Setup.exe`, `SHA256SUMS.txt`, and release notes as a 14-day GitHub Actions artifact. Download it from the completed run's **Artifacts** section.
 - Push a semantic version tag such as `v1.2.3`, or run **Actions → Windows installer release → Run workflow** and enter `v1.2.3` (leave blank to generate a unique `v0.0.<run>` tag), to create a GitHub Release.
 - The `windows-latest` job installs Node, NSIS, and ImageMagick; builds the static bundle; compiles the per-user NSIS setup; optionally signs it; and computes SHA-256.
-- Generated release notes call out the exact package scope, Windows requirements, signature state, install steps, and checksum. Review them before treating the demo installer as a native app release.
+- Generated release notes call out the package scope, Windows and .NET Desktop Runtime requirements, signature state, install steps, and checksum. The handler is a native Explorer COM preview extension, but this is not a full resident/tray QuickLook application.
 
 The workflow accepts only `vMAJOR.MINOR.PATCH` tags. It creates the tag for a manual run if that tag does not already exist.
 
