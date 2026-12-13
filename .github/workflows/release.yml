@@ -100,6 +100,18 @@ jobs:
       - name: Build static preview bundle
         run: npm run build -- --base=./
 
+      - name: Set up .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Publish framework-dependent Explorer preview handler
+        shell: pwsh
+        run: |
+          dotnet publish windows/ALG.FastLock.PreviewHandler/ALG.FastLock.PreviewHandler.csproj -c Release -r win-x64 --self-contained false -p:EnableComHosting=true -o dist/preview-handler
+          if ($LASTEXITCODE -ne 0) { throw 'The .NET Explorer preview handler failed to publish.' }
+          if (-not (Test-Path 'dist/preview-handler/ALG.FastLock.PreviewHandler.comhost.dll')) { throw 'The .NET COM host DLL was not generated.' }
+
       - name: Create NSIS installer
         shell: pwsh
         working-directory: installer
@@ -146,10 +158,17 @@ jobs:
             if (-not $cert) { throw 'The PFX contains no private-key code-signing certificate.' }
             $signtool = Get-ChildItem "$env:ProgramFiles(x86)\Windows Kits\10\bin\*\x64\signtool.exe" | Sort-Object FullName -Descending | Select-Object -First 1
             if (-not $signtool) { throw 'signtool.exe was not found in the Windows SDK.' }
-            & $signtool.FullName sign /sha1 $cert.Thumbprint /s My /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /d 'ALG-FASTLOCK Setup' $setup
-            if ($LASTEXITCODE -ne 0) { throw 'signtool failed to sign the installer.' }
-            & $signtool.FullName verify /pa /v $setup
-            if ($LASTEXITCODE -ne 0) { throw 'Authenticode signature verification failed.' }
+            $signTargets = @(
+              $setup,
+              (Join-Path $PWD 'dist/preview-handler/ALG.FastLock.PreviewHandler.dll'),
+              (Join-Path $PWD 'dist/preview-handler/ALG.FastLock.PreviewHandler.comhost.dll')
+            )
+            foreach ($target in $signTargets) {
+              & $signtool.FullName sign /sha1 $cert.Thumbprint /s My /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /d 'ALG-FASTLOCK' $target
+              if ($LASTEXITCODE -ne 0) { throw "signtool failed to sign $target." }
+              & $signtool.FullName verify /pa /v $target
+              if ($LASTEXITCODE -ne 0) { throw "Authenticode signature verification failed for $target." }
+            }
             "signed=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
           } finally {
             Remove-Item $pfxPath -Force -ErrorAction SilentlyContinue
@@ -173,14 +192,14 @@ jobs:
 
           - **Version:** $env:RELEASE_VERSION
           - **Build date:** $date
-          - **Windows target:** Windows 10 / 11, current user, x64 (static browser-based demo bundle)
+          - **Windows target:** Windows 10 / 11, current user, x64, requires .NET 10 Windows Desktop Runtime
           - **Signature:** $signature
 
           ## What's new
-          The GitHub-generated commit/tag changelog is included below. This repository currently packages the web preview demonstration; it does not yet contain a native Windows Explorer preview handler or a .NET application executable.
+          Adds a .NET 10 in-process COM Preview Pane handler for supported image and plain-text/source files, along with the branded web demonstration and per-user NSIS installer. The handler is not a full resident/tray quick-preview application.
 
           ## Install
-          Download ALG-FASTLOCK-Setup.exe, run it, choose optional desktop / sign-in shortcuts, and open the local demo in your default browser. Uninstall from Windows Settings → Apps → Installed apps.
+          Download ALG-FASTLOCK-Setup.exe and run it. Leave Explorer Preview Pane handler selected on the components page, finish setup, open File Explorer, press Alt+P, and select a supported image or text file. The Start Menu shortcut opens the local demo. Uninstall from Windows Settings → Apps → Installed apps.
 
           ## SHA-256
           | File | SHA-256 |
