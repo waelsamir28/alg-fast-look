@@ -114,7 +114,13 @@ jobs:
           $buildExitCode = $LASTEXITCODE
           $buildOutput | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
           $buildOutput | ForEach-Object { Write-Host $_ }
-          if ($buildExitCode -ne 0) { throw "NSIS installer build failed with exit code $buildExitCode." }
+          if ($buildExitCode -ne 0) {
+            $diagnostic = ($buildOutput | Out-String).Trim()
+            if ($diagnostic.Length -gt 1800) { $diagnostic = $diagnostic.Substring($diagnostic.Length - 1800) }
+            $diagnostic = $diagnostic.Replace('%', '%25').Replace("`r", '%0D').Replace("`n", '%0A')
+            Write-Output "::error title=NSIS compiler diagnostics::$diagnostic"
+            throw "NSIS installer build failed with exit code $buildExitCode."
+          }
           if (-not (Test-Path '..\dist\ALG-FASTLOCK-Setup.exe')) { throw 'Installer output was not created.' }
 
       - name: Sign installer when a trusted PFX is configured
