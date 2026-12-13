@@ -15,11 +15,12 @@ The installer offers optional desktop and per-user sign-in shortcuts, registers 
 
 Regenerate PNG/ICO with Python 3 and Pillow installed: `python scripts/render-brand.py`. The release job uses ImageMagick to regenerate the NSIS welcome/header BMPs.
 
-## Publish a release
+## Build / publish
 
-1. Push a semantic version tag such as `v1.2.3`, or run **Actions → Windows installer release → Run workflow** and enter `v1.2.3` (leave blank to generate a unique `v0.0.<run>` tag).
-2. The `windows-latest` job installs Node, NSIS, and ImageMagick; builds the static bundle; compiles the per-user NSIS setup; optionally signs it; computes SHA-256; then creates a GitHub Release with the setup and `SHA256SUMS.txt`.
-3. Generated release notes call out the exact package scope, Windows requirements, signature state, install steps, and checksum. Review them before treating the demo installer as a native app release.
+- Pushes to the Arena working branch also run the Windows build and upload `ALG-FASTLOCK-Setup.exe`, `SHA256SUMS.txt`, and release notes as a 14-day GitHub Actions artifact. Download it from the completed run's **Artifacts** section.
+- Push a semantic version tag such as `v1.2.3`, or run **Actions → Windows installer release → Run workflow** and enter `v1.2.3` (leave blank to generate a unique `v0.0.<run>` tag), to create a GitHub Release.
+- The `windows-latest` job installs Node, NSIS, and ImageMagick; builds the static bundle; compiles the per-user NSIS setup; optionally signs it; and computes SHA-256.
+- Generated release notes call out the exact package scope, Windows requirements, signature state, install steps, and checksum. Review them before treating the demo installer as a native app release.
 
 The workflow accepts only `vMAJOR.MINOR.PATCH` tags. It creates the tag for a manual run if that tag does not already exist.
 

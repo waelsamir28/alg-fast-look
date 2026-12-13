@@ -2,6 +2,8 @@ name: Windows installer release
 
 on:
   push:
+    branches:
+      - "arena/08352e8f-alg-fast-look"
     tags:
       - "v*"
   workflow_dispatch:
@@ -36,13 +38,17 @@ jobs:
           INPUT_TAG: ${{ inputs.tag_name }}
           EVENT_NAME: ${{ github.event_name }}
           REF_NAME: ${{ github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
           RUN_NUMBER: ${{ github.run_number }}
         run: |
           if ($env:EVENT_NAME -eq 'workflow_dispatch') {
-            $tag = $env:INPUT_TAG.Trim()
+            $tag = [string]$env:INPUT_TAG
+            $tag = $tag.Trim()
             if ([string]::IsNullOrWhiteSpace($tag)) { $tag = "v0.0.$($env:RUN_NUMBER)" }
-          } else {
+          } elseif ($env:REF_TYPE -eq 'tag') {
             $tag = $env:REF_NAME
+          } else {
+            $tag = "v0.0.$($env:RUN_NUMBER)"
           }
           if ($tag -notmatch '^v(?<version>\d+\.\d+\.\d+)$') {
             throw "Release tag must be vMAJOR.MINOR.PATCH (for example v1.2.3); got '$tag'."
@@ -162,7 +168,20 @@ jobs:
           "sha256=$hash" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
           Write-Host "SHA-256: $hash"
 
+      - name: Upload setup as a workflow artifact (branch builds)
+        if: github.ref_type != 'tag' && github.event_name != 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALG-FASTLOCK-Setup-${{ steps.version.outputs.version }}
+          path: |
+            dist/ALG-FASTLOCK-Setup.exe
+            dist/SHA256SUMS.txt
+            dist/release-notes.md
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Publish GitHub Release
+        if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.version.outputs.tag }}
